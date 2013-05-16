@@ -22,3 +22,4 @@ This generates a multiboot compatible ELF64 binary. It can be packaged up into a
 ### Running
 While there are many ways to run the final binary which are dependent on how the system is intended to be deployed, the system can run in a virtual machine such as qemu:
 `qemu-system-x86_64 -nographic src/app/HelloWorld/HelloWorld.iso`
+To exit qemu `Ctrl+a x`
