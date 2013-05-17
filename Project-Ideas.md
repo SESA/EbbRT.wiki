@@ -1,0 +1,1 @@
+* scripting infrastructure for configuration of app dependancies at link-time
