@@ -9,8 +9,10 @@ From the build directory of your choice (or in the source directory if you wish)
 `./configure --host=x86_64-pc-ebbrt`
 Note that we specify the host so that the configure script will realize we are cross compiling and use the custom toolchain (make sure it is in your $PATH).
 
+For the time being, the `enable-baremetal` config flag is required to build EbbRT
+
 This is also the place to specify other variables as with usual configuration:
-`CXXFLAGS="-O0 -g" ./configure --host=x86_64-pc-ebbrt`
+`CXXFLAGS="-O0 -g" ./configure --host=x86_64-pc-ebbrt --enable-baremetal`
 
 ### Building
 The configure script should generate a Makefile in your current directory. Running `make` will generate libebbrt which is used to link against applications. We have some example and test applications in the src/app directories which show how this is done. These can be built:
