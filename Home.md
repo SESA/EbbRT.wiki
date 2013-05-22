@@ -4,4 +4,4 @@ Welcome to the EbbRT wiki!
 
 [[Development Journal]]
 
-[ddd[Projects]]
+[[Projects]]
