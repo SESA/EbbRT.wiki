@@ -1,0 +1,1 @@
+sudo qemu-system-x86_64 -nographic -netdev tap,id=vlan0,vhost=on,ifname=tap0,script=no,downscript=no -device virtio-net-pci,netdev=vlan0 src/app/HelloRemote/HelloRemote.iso
