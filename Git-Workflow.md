@@ -14,10 +14,8 @@ It if often the case that post-rebase your master will not be a fast-forward of 
 
 ### Preparing a Pull Request
 
-    git checkout -b forSESA # create a snapshot branch for the pull request
-    git push origin forSESA:forSESA # upload this branch to your fork on github
+    git push origin [your-branch]:forSESA # upload [your-branch] to your remote
     # Log into Github and submit a pull request from the forSESA branch on your fork
-    git branch -D forSESA # Delete your local forSESA branch when no longer needed
     git push origin :forSESA # Delete remote forSESA branch **after pull request has been accepted**
 
 see: http://randyfay.com/node/91 (the comments are of value too) and http://stackoverflow.com/questions/457927/git-workflow-and-rebase-vs-merge-questions
