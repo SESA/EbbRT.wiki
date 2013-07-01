@@ -13,6 +13,6 @@ This can be installed on a debian or ubuntu machine with:
 
 ### Building
 To actually build, run the build.sh script. Be sure to specify the prefix and any other variables you may want:
-`PREFIX=~/usr/local/cross ./build.sh`
+`PREFIX=~/usr/local/cross NCPU=10 ./build.sh`
 or
 `CFLAGS=-O3 CXXFLAGS=-O3 ./build.sh`
