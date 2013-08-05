@@ -4,8 +4,6 @@ Welcome to the EbbRT wiki!
 
 [[Running EbbRT]]
 
-[[Development Journal]]
-
 [[Projects]]
 
 [[Git Workflow]]
