@@ -1,0 +1,6 @@
+# Baremetal
+
+* xorriso
+* capnproto
+
+# Hosted
