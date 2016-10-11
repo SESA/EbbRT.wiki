@@ -1,5 +1,12 @@
 I will document my attempts to build and use EbbRT as of Oct 11, 2016
 
+What I have done so far:
+
+1.  Upgraded my VM to ubuntu 16.04
+2.  git clone of EbbRT head
+3.  mkdir ebbrt-sysroot
+4.  cd ebbrt-sysroot
+5.  make -f ../EbbRT/toolchain/Makefile
 
 
 
