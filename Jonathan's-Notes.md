@@ -1,0 +1,1 @@
+I will document my attempts to build and use EbbRT as of Oct 11, 2016
