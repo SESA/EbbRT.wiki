@@ -1,10 +1,13 @@
 I will document my attempts to build and use EbbRT as of Oct 11, 2016
 
 What I have done so far:
+---
+
 Preqs
-a.  git clone --recursive <EBBRT Repo>
-b.  apt-get install texinfo
-c.  apt-get install cmake
+
+1.  git clone --recursive <EBBRT Repo>
+2.  apt-get install texinfo
+3.  apt-get install cmake
 
 ---
 
