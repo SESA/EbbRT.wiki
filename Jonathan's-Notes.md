@@ -5,7 +5,7 @@ What I have done so far:
 
 Preqs
 
-1.  git clone --recursive <EBBRT Repo>
+1.  git clone --recursive git@github.com:SESA/EbbRT.git
 2.  apt-get install texinfo
 3.  apt-get install cmake
 
