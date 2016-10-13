@@ -23,7 +23,7 @@ moving on to apps
 
 5. ln -s Work/Projects/SESA/EbbRT $HOME/EbbRT
 6. ln -s $HOME/EbbRT/apps $HOME/ebbrt-apps
-7. cd ~/ebbrt-apps; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot make 
+7. cd ~/ebbrt-apps; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot make  
 `
 # resulted in several of the following messages
 System is unknown to cmake, create:
