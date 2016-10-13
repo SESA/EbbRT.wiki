@@ -4,19 +4,18 @@ What I have done so far:
 ---
 
 Preqs
-
+0.  Upgraded my VM to ubuntu 16.04
 1.  git clone --recursive git@github.com:SESA/EbbRT.git
 2.  apt-get install texinfo
 3.  apt-get install cmake
 4.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
 
 ---
-
-1.  Upgraded my VM to ubuntu 16.04
-2.  git clone of EbbRT head
-3.  mkdir ebbrt-sysroot
-4.  cd ebbrt-sysroot
-5.  make -f ../EbbRT/toolchain/Makefile # failed missing texinfo, cmake, external EbbRT submodules
+ 
+1.  git clone of EbbRT head
+2.  mkdir ebbrt-sysroot
+3.  cd ebbrt-sysroot
+4.  make -f ../EbbRT/toolchain/Makefile # failed missing texinfo, cmake, external EbbRT submodules
 
 
 ----
