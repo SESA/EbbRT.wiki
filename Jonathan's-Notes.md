@@ -31,7 +31,7 @@ moving on to apps
 6. ln -s $HOME/EbbRT/apps $HOME/ebbrt-apps
 7. cd ~/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot make  
 ```
-# resulted in several of the following messages
+# resulted in several of the following messages THIS IS NORMAL
 System is unknown to cmake, create:
 Platform/EbbRT to use this system, please send your config file to cmake@www.cmake.org so it can be added to cmake
 ```
