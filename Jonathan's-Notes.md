@@ -8,7 +8,7 @@ Preqs
 1.  git clone --recursive git@github.com:SESA/EbbRT.git
 2.  apt-get install texinfo
 3.  apt-get install cmake
-4.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev 
+4.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
 
 ---
 
