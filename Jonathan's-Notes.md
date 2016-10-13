@@ -43,6 +43,16 @@ This should compete leaving you with binaries for helloworld both frontend and b
 
 ---
 
+Running the app
+
+$ $HOME/ebbrt-apps/helloworld/Release/helloworld
+
+'''
+  failed due to lack of docker
+'''
+
+
+---
 
 ***
 Jim: Here's some commands which you may find helpful
