@@ -10,7 +10,7 @@ Preqs
 2.  apt-get install texinfo
 3.  apt-get install cmake
 4.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
-5.  apt-get install docker
+5.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
 
 ---
 
