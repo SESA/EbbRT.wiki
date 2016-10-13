@@ -17,13 +17,19 @@ Preqs
 3.  cd ebbrt-sysroot
 4.  make -f ../EbbRT/toolchain/Makefile # failed missing texinfo, cmake, external EbbRT submodules
 
+----
+
+install EbbRT for the source
+1.  mkdir $HOME/ebbrt-sysroot/hosted
+2. cd $HOME/EbbRT/hosted; cmake -DCMAKE_INSTALL_PREFIX=$HOME/ebbrt-sysroot/hosted
+3. cd $HOME/EbbRT/hosted; make install
 
 ----
 moving on to apps
 
 5. ln -s Work/Projects/SESA/EbbRT $HOME/EbbRT
 6. ln -s $HOME/EbbRT/apps $HOME/ebbrt-apps
-7. cd ~/ebbrt-apps; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot make  
+7. cd ~/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot make  
 ```
 # resulted in several of the following messages
 System is unknown to cmake, create:
