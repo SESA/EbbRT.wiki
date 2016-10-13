@@ -11,6 +11,8 @@ Preqs
 3.  apt-get install cmake
 4.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
 5.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
+6.  authorize your user to create docker networks and containers -- add user to docker group
+
 
 ---
 
