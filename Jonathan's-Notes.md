@@ -12,7 +12,9 @@ Preqs
 4.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
 
 ---
- 
+
+From here on we are attempting and EbbRT tool and base library build then will move on to app
+
 1.  git clone of EbbRT head
 2.  mkdir ebbrt-sysroot
 3.  cd ebbrt-sysroot
