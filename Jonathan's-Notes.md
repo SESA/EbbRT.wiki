@@ -4,6 +4,7 @@ What I have done so far:
 ---
 
 Preqs
+
 0.  Upgraded my VM to ubuntu 16.04
 1.  git clone --recursive git@github.com:SESA/EbbRT.git
 2.  apt-get install texinfo
