@@ -36,7 +36,9 @@ System is unknown to cmake, create:
 Platform/EbbRT to use this system, please send your config file to cmake@www.cmake.org so it can be added to cmake
 ```
 
+This should compete leaving you with binaries for helloworld both frontend and backend
 
+---
 
 
 ***
