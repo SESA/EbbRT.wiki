@@ -10,7 +10,8 @@ Preqs
 2.  apt-get install cmake
 3.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
 4.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
-5.  authorize your user to create docker networks and containers -- add user to docker group
+5.  adduser ebbrtdev; adduser ebbrtdev sudo
+5.  adduser ebbrtdev docker authorize your user to create docker networks and containers -- add user to docker group
 6.  git clone --recursive git@github.com:SESA/EbbRT.git
 
 
@@ -18,10 +19,9 @@ Preqs
 
 From here on we are attempting and EbbRT tool and base library build then will move on to app
 
-1.  git clone of EbbRT head
-2.  mkdir ebbrt-sysroot
-3.  cd ebbrt-sysroot
-4.  make -f ../EbbRT/toolchain/Makefile # failed missing texinfo, cmake, external EbbRT submodules
+1.  mkdir ebbrt-sysroot
+2.  cd ebbrt-sysroot
+3.  make -f ../EbbRT/toolchain/Makefile # failed missing texinfo, cmake, external EbbRT submodules
 
 ----
 
