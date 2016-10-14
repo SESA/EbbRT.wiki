@@ -5,13 +5,13 @@ What I have done so far:
 
 Preqs
 
-0.  Upgraded my VM to ubuntu 16.04
-1.  git clone --recursive git@github.com:SESA/EbbRT.git
-2.  apt-get install texinfo
-3.  apt-get install cmake
-4.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
-5.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
-6.  authorize your user to create docker networks and containers -- add user to docker group
+0.  install ubuntu 16.04
+1.  apt-get install texinfo
+2.  apt-get install cmake
+3.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
+4.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
+5.  authorize your user to create docker networks and containers -- add user to docker group
+6.  git clone --recursive git@github.com:SESA/EbbRT.git
 
 
 ---
@@ -53,27 +53,9 @@ $ $HOME/ebbrt-apps/helloworld/Release/helloworld
 '''
   failed due to lack of docker
 '''
+
+
 ---
-
-**Toolchain Build Disk Usage**
-
-Space required for the source, build and sysroot files:
-```
-jmcadden@kd-sesa:sysroot $ du -sh default/*
-4.1G	default/Debug
-3.8G	default/Release
-jmcadden@kd-sesa:sysroot $ du -sh default/Debug/*
-2.1G	default/Debug/build
-14M	 default/Debug/deps
-1.3G	default/Debug/src
-771M	default/Debug/usr
-jmcadden@kd-sesa:sysroot $ du -sh default/Release/*
-1.9G	default/Release/build
-14M	default/Release/deps
-1.3G	default/Release/src
-648M	default/Release/usr
-```
-
 
 ***
 Jim: Here's some commands which you may find helpful
