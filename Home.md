@@ -1,3 +1,1 @@
-Welcome to the EbbRT wiki!
-
-[[Git Workflow]]
+Welcome to the EbbRT wiki
