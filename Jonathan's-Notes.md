@@ -5,7 +5,7 @@ What I have done so far:
 
 Preqs
 
-0.  install ubuntu 16.04
+0.  install ubuntu 16.04 then apt-get update; apt-get upgrade
 1.  apt-get install texinfo
 2.  apt-get install cmake
 3.  apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
