@@ -35,9 +35,9 @@ install EbbRT for the source
 ----
 moving on to apps
 
-5. ln -s Work/Projects/SESA/EbbRT $HOME/EbbRT
-6. ln -s $HOME/EbbRT/apps $HOME/ebbrt-apps
-7. cd ~/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot CMAKE_PREFIX_PATH=$HOME/ebbrt-sysroot/hosted make  
+5. ln -s $HOME/EbbRT/apps $HOME/ebbrt-apps
+6. cd ~/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot CMAKE_PREFIX_PATH=$HOME/ebbrt-sysroot/hosted make 
+ 
 ```
 # resulted in several of the following messages THIS IS NORMAL
 System is unknown to cmake, create:
