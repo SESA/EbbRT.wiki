@@ -27,6 +27,7 @@ From here on we are attempting and EbbRT tool and base library build then will m
 ----
 
 install EbbRT for the source
+
 1.  mkdir $HOME/ebbrt-sysroot/hosted
 2. cd $HOME/EbbRT/hosted; cmake -DCMAKE_INSTALL_PREFIX=$HOME/ebbrt-sysroot/hosted
 3. cd $HOME/EbbRT/hosted; make install
