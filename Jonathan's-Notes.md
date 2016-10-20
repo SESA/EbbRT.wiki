@@ -12,7 +12,7 @@ Preqs
 4.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
 5.  sudo adduser ebbrtdev; sudo adduser ebbrtdev sudo
 5.  authorize ebbrtdev to launch docker containers: sudo groupadd docker; sudo usermod -aG docker ebbrtdev
-6.  git clone --recursive git@github.com:SESA/EbbRT.git
+6.  git clone --recursive https://github.com/SESA/EbbRT.git
 
 
 ---
