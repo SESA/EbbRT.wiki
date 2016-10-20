@@ -6,13 +6,14 @@ What I have done so far:
 Preqs
 
 0.  install ubuntu 16.04 then: sudo apt-get update; sudo apt-get upgrade
-1.  sudo apt-get install texinfo
-2.  sudo apt-get install cmake
-3.  sudo apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
-4.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
-5.  sudo adduser ebbrtdev; sudo adduser ebbrtdev sudo
-5.  authorize ebbrtdev to launch docker containers: sudo groupadd docker; sudo usermod -aG docker ebbrtdev
-6.  git clone --recursive https://github.com/SESA/EbbRT.git
+1.  sudo apt-get build-essential m4
+2.  sudo apt-get install texinfo
+3.  sudo apt-get install cmake
+4.  sudo apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
+5.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
+6.  sudo adduser ebbrtdev; sudo adduser ebbrtdev sudo
+7.  authorize ebbrtdev to launch docker containers: sudo groupadd docker; sudo usermod -aG docker ebbrtdev
+8.  git clone --recursive https://github.com/SESA/EbbRT.git
 
 
 ---
