@@ -36,7 +36,7 @@ install EbbRT for the source
 moving on to apps
 
 5. ln -s $HOME/EbbRT/apps $HOME/ebbrt-apps
-6. cd ~/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot CMAKE_PREFIX_PATH=$HOME/ebbrt-sysroot/hosted make 
+6. cd ~/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot CMAKE_PREFIX_PATH=$HOME/ebbrt-sysroot/hosted make -j
  
 ```
 # resulted in several of the following messages THIS IS NORMAL
