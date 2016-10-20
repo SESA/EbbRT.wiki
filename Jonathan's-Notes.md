@@ -1,8 +1,5 @@
 I will document my attempts to build and use EbbRT as of Oct 11, 2016
-
-What I have done so far:
 ---
-
 Preqs
 
 0.  install ubuntu 16.04 then: sudo apt-get update; sudo apt-get upgrade
@@ -53,37 +50,33 @@ Running the app
 $ $HOME/ebbrt-apps/helloworld/Release/helloworld
 
 '''
-  failed due to lack of docker
+
+ebbrtdev@dev:~$ $HOME/ebbrt-apps/helloworld/Release/helloworld
+exec: docker network create 1476983508
+exec: docker network inspect --format='{{range .IPAM.Config}}{{.Gateway}}{{end}}' 4679217d184aa537981032f7dc20a84abb3092c7af391764df8c3dee1e491994
+Network Details:
+| network: 4679217d184a
+| listening on: 172.19.0.1:40597
+exec: docker run -d  --expose 1234 -td -P --cap-add NET_ADMIN --device  /dev/kvm:/dev/kvm --device /dev/net/tun:/dev/net/tun --device /dev/vhost-net:/dev/vhost-net --net=4679217d184aa537981032f7dc20a84abb3092c7af391764df8c3dee1e491994 -e VM_MEM=2G -e VM_CPU=2 -e VM_WAIT=true --cidfile=/tmp/5676-b48c-2a8b-2c2b  ebbrt/kvm-qemu:debug  --gdb tcp:0.0.0.0:1234   -kernel /root/img.elf -append "host_addr=2886926337;host_port=40597;allocid=0"
+exec: docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 43a31a251a281a4f0bcbb249c0c68b0e22f3132f2d8e824345f5f08af74da25d
+exec: /bin/sh -c "docker port 43a31a251a281a4f0bcbb249c0c68b0e22f3132f2d8e824345f5f08af74da25d | grep 1234 | cut -d ':' -f 2"
+exec: ping -c 1 -w 30 172.19.0.2
+exec: scp -q -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no /home/ebbrtdev/ebbrt-apps/helloworld/Release/bm/helloworld.elf32 root@172.19.0.2:/root/img.elf
+exec: docker exec -dt 43a31a251a281a4f0bcbb249c0c68b0e22f3132f2d8e824345f5f08af74da25d touch /tmp/signal
+Node Allocation Details: 
+| gdb: 172.19.0.2:1234
+| gdb(local): localhost:32770
+| container: 43a31a251a28
+172.19.0.253: Hello World
+^CRemoving container 43a31a251a28
+exec: docker stop 43a31a251a281a4f0bcbb249c0c68b0e22f3132f2d8e824345f5f08af74da25d
+exec: docker rm -f 43a31a251a281a4f0bcbb249c0c68b0e22f3132f2d8e824345f5f08af74da25d
+Removing network 4679217d184a
+exec: docker network rm 4679217d184aa537981032f7dc20a84abb3092c7af391764df8c3dee1e491994
 '''
 
+You might see additional more stuff going on as dock downloads various default container images the first time.
+Eventually however you should see it launch the helloworld app launch.  You will need to ctrl-c to end the application.
 
----
 
-***
-Jim: Here's some commands which you may find helpful
 
-**Build & install hosted library**
-```
-cd ~/EbbRT/hosted
-mkdir usr
-cmake -DCMAKE_INSTALL_PREFIX=${PWD}/usr
-make install
-```
-
-**Build toolchain & install sysroot (w/ options)**
-```
-make -C ~/EbbRT/toolchain CMAKE_OPT='-DCMAKE_BUILD_TYPE=Release -D__EBBRT_ENABLE_DISTRIBUTED_RUNTIME__=OFF'
-```
-
-**Build toolchain & install sysroot in CWD**
-```
-make -j -f ~/EbbRT/toolchain/Makefile SYSROOT=${PWD}
-```
-
-**Build helloworld**
-```
-export EBBRT_SYSROOT= ~/EbbRT/toolchain/sysroot
-export CMAKE_PREFIX_PATH= ~/EbbRT/hosted/usr
-cd ~/EbbRT/apps/helloworld
-make -j
-```
