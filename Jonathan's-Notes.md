@@ -27,38 +27,36 @@ bugs
 Preqs
 
 0.  install ubuntu 16.04 then: ``sudo apt-get update; sudo apt-get upgrade``
-1.  sudo apt-get build-essential m4 texinfo cmake 
-2.  sudo apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
+1.  install linux toolchain requirements for building EbbRT: ``sudo apt-get build-essential m4 texinfo cmake`` 
+2.  install external libraries that EbbRT uses: ``sudo apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev``
 3.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
-4.  sudo adduser ebbrtdev; sudo adduser ebbrtdev sudo
-5.  authorize ebbrtdev to launch docker containers: sudo groupadd docker; sudo usermod -aG docker ebbrtdev
-6.  git clone --recursive https://github.com/SESA/EbbRT.git
-
+4.  add an ebbrtdev user: ``sudo adduser ebbrtdev; sudo adduser ebbrtdev sudo``
+5.  authorize ebbrtdev to launch docker containers: ``sudo groupadd docker; sudo usermod -aG docker ebbrtdev``
+6.  login as ebbrtdev: ``su - ebbrtdev``
+7.  Get EbbRT source: ``git clone --recursive https://github.com/SESA/EbbRT.git``
 
 ---
 
-From here on we are attempting and EbbRT tool and base library build then will move on to app
+Use EbbRT source checkout to build an install of EbbRT -- these instructions assume you put EbbRT in your home dir eg. $HOME/EbbRT. Below assumes the user is the ebbrtdev user from the above prerequisite steps.
+ 
+1.  create a directory for building and install EbbRT: ``mkdir $HOME/ebbrt-sysroot``
+2.  build the EbbRT toolchain (this includes the native/baremetal EbbRT library): ``cd $HOME/ebbrt-sysroot; make -f ../EbbRT/toolchain/Makefile`` 
 
-1.  mkdir ebbrt-sysroot
-2.  cd ebbrt-sysroot
-3.  make -f ../EbbRT/toolchain/Makefile # failed missing texinfo, cmake, external EbbRT submodules
+Build and install the EbbRT hosted libraries
 
-----
-
-install EbbRT for the source
-
-1.  mkdir $HOME/ebbrt-sysroot/hosted
-2. cd $HOME/EbbRT/hosted; cmake -DCMAKE_INSTALL_PREFIX=$HOME/ebbrt-sysroot/hosted
-3. cd $HOME/EbbRT/hosted; make install
+4. ``mkdir $HOME/ebbrt-sysroot/hosted``
+5. ``cd $HOME/EbbRT/hosted; cmake -DCMAKE_INSTALL_PREFIX=$HOME/ebbrt-sysroot/hosted``
+6. ``cd $HOME/EbbRT/hosted; make install``
 
 ----
-moving on to apps
 
-5. ln -s $HOME/EbbRT/apps $HOME/ebbrt-apps
-6. cd ~/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot CMAKE_PREFIX_PATH=$HOME/ebbrt-sysroot/hosted make -j
+Build and test the helloworld app that is distributed with the EbbRT source
+
+1. setup: ``ln -s $HOME/EbbRT/apps $HOME/ebbrt-apps``
+2. cd $HOME/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot CMAKE_PREFIX_PATH=$HOME/ebbrt-sysroot/hosted make -j
  
 ```
-# resulted in several of the following messages THIS IS NORMAL
+# during build you will see several of the following messages  THIS IS NORMAL
 System is unknown to cmake, create:
 Platform/EbbRT to use this system, please send your config file to cmake@www.cmake.org so it can be added to cmake
 ```
@@ -99,4 +97,3 @@ exec: docker network rm 4679217d184aa537981032f7dc20a84abb3092c7af391764df8c3dee
 
 You might see additional stuff going on as dock downloads various default container images the first time.
 Eventually however you should see it launch the helloworld app.  You will need to ctrl-c to end the application.
-
