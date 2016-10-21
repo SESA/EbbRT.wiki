@@ -2,6 +2,7 @@ I will document my attempts to build and use EbbRT as of Oct 20, 2016.
 
 Hardware : 4 core Dell Laptop -- Latitude 14 3000 Series (3450) 
 
+'''
 CPUINFO 
 vendor_id	: GenuineIntel
 cpu family	: 6
