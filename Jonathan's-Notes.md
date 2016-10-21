@@ -75,8 +75,8 @@ Removing network 4679217d184a
 exec: docker network rm 4679217d184aa537981032f7dc20a84abb3092c7af391764df8c3dee1e491994
 '''
 
-You might see additional more stuff going on as dock downloads various default container images the first time.
-Eventually however you should see it launch the helloworld app launch.  You will need to ctrl-c to end the application.
+You might see additional stuff going on as dock downloads various default container images the first time.
+Eventually however you should see it launch the helloworld app.  You will need to ctrl-c to end the application.
 
 
 
