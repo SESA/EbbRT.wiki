@@ -26,15 +26,13 @@ bugs
 ---
 Preqs
 
-0.  install ubuntu 16.04 then: sudo apt-get update; sudo apt-get upgrade
-1.  sudo apt-get build-essential m4
-2.  sudo apt-get install texinfo
-3.  sudo apt-get install cmake
-4.  sudo apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
-5.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
-6.  sudo adduser ebbrtdev; sudo adduser ebbrtdev sudo
-7.  authorize ebbrtdev to launch docker containers: sudo groupadd docker; sudo usermod -aG docker ebbrtdev
-8.  git clone --recursive https://github.com/SESA/EbbRT.git
+0.  install ubuntu 16.04 then: ``sudo apt-get update; sudo apt-get upgrade``
+1.  sudo apt-get build-essential m4 texinfo cmake 
+2.  sudo apt-get install libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
+3.  install docker as per instructions here https://docs.docker.com/engine/installation/linux/ubuntulinux/
+4.  sudo adduser ebbrtdev; sudo adduser ebbrtdev sudo
+5.  authorize ebbrtdev to launch docker containers: sudo groupadd docker; sudo usermod -aG docker ebbrtdev
+6.  git clone --recursive https://github.com/SESA/EbbRT.git
 
 
 ---
@@ -101,5 +99,4 @@ exec: docker network rm 4679217d184aa537981032f7dc20a84abb3092c7af391764df8c3dee
 
 You might see additional stuff going on as dock downloads various default container images the first time.
 Eventually however you should see it launch the helloworld app.  You will need to ctrl-c to end the application.
-
 
