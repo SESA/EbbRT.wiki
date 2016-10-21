@@ -1,4 +1,4 @@
-0. Build Instructions  --  Jonathan, Jim -- first draft done see `Build Instructions`
+0. Build Instructions  --  Jonathan, Jim -- first draft done see [Build Instructions](Build Instructions)
 
 1. Poster -- Jonathan, Jim 
 
