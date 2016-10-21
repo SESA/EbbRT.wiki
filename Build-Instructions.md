@@ -53,7 +53,7 @@ Build and install the EbbRT hosted libraries
 Build and test the helloworld app that is distributed with the EbbRT source
 
 1. setup: ``ln -s $HOME/EbbRT/apps $HOME/ebbrt-apps``
-2. cd $HOME/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot CMAKE_PREFIX_PATH=$HOME/ebbrt-sysroot/hosted make -j
+2. build the app: ``cd $HOME/ebbrt-apps/helloworld; EBBRT_SYSROOT=$HOME/ebbrt-sysroot/sysroot CMAKE_PREFIX_PATH=$HOME/ebbrt-sysroot/hosted make -j``
  
 ```
 # during build you will see several of the following messages  THIS IS NORMAL
