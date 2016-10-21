@@ -1,4 +1,4 @@
-0. Build tutorial --  Jonathan, Jim
+0. Build Instructions  --  Jonathan, Jim -- first draft done see `https://github.com/SESA/EbbRT/wiki/Build Instructions`
 
 1. Poster -- Jonathan, Jim 
 
@@ -15,5 +15,4 @@
      b.  analysis -- Jonathan, Han
 
 7. Reorg source
-
 
