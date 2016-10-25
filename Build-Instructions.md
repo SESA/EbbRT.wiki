@@ -1,3 +1,28 @@
+This tutorial will guide you through the steps necessary to build and run the `hello-world` EbbRT application. 
+
+Overall Requirements:
+* >= capnproto 0.4.0 
+* >= cmake 2.8.12
+* >= docker 1.12.0
+* >= gcc 5.2.0
+* >= libboost 1.54.0 (coroutine and filesystem libraries)
+* >= tbb 4.2.0 
+* >= m4 1.4.17
+* >= texinfo 5.2.0
+
+You can install the requirements, except docker, on Ubunutu 16.04 using the following command:
+```
+apt-get build-essential m4 texinfo make libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
+```
+Instruction for installing the latest version of docker on Ubuntu 16.04 are available here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
+
+#### Building EbbRT
+The EbbRT runtime spans across two platforms, first, a __native__ application run onto of a `lvm-qemu
+
+
+***
+
+
 I will document my attempts to build and use EbbRT as of Oct 20, 2016.
 
 Hardware : 4 core Dell Laptop -- Latitude 14 3000 Series (3450) 
