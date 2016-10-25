@@ -1,4 +1,8 @@
-This tutorial will guide you through the steps necessary to build and run the `hello-world` EbbRT application. 
+ROUGH DRAFT:
+This tutorial will guide you through the steps necessary to build and run the `hello-world` EbbRT application. The EbbRT runtime supports two platforms: a standard Linux process, and booted natively within a `kvm-qemu` virtual machine. An EbbRT application for Linux can link with our __hosted__ (Linux-compatible) library. A bootable __native__ system image is built through our toolchain and links with the __native__ EbbRT library. 
+
+We use `cmake` primarily to build the EbbRT libraries and applications
+
 
 Overall Requirements:
 * >= capnproto 0.4.0 
@@ -12,12 +16,59 @@ Overall Requirements:
 
 You can install the requirements, except docker, on Ubunutu 16.04 using the following command:
 ```
-apt-get build-essential m4 texinfo make libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
+$ apt-get build-essential m4 texinfo cmake \
+libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
 ```
 Instruction for installing the latest version of docker on Ubuntu 16.04 are available here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
 
-#### Building EbbRT
-The EbbRT runtime spans across two platforms, first, a __native__ application run onto of a `lvm-qemu
+## Building EbbRT toolchain & sysroot
+
+This command will build the toolchain and install it to `~/EbbRT/toolchain/sysroot`: 
+```
+$ make -f ~/EbbRT/toolchain/Makefile
+```
+Alternatively, you can change the install directories:
+```
+$ make -f ~/EbbRT/toolchain/Makefile SYSROOT=~/native_install/
+```
+Note, the toolchain will likely take a handful of minutes (see build stats). Make sure you build in parallel (with the `make` commands use '-j' flag to use all cores).
+
+## Building EbbRT hosted library 
+The `CMakeLists.txt` file is located in `~/EbbRT/src`. To specify the install directory use the CMAKE_INSTALL_PATH variable. 
+```
+$ cmake -DCMAKE_INSTALL_PATH=~/hosted ~/EbbRT/src
+$ make build
+$ make install
+```
+
+## Building EbbRT application
+Two builds are required for the application, one for the Linux front-end, and a cross-compilation for the EbbRT native runtime. 
+
+#### native build cross-compile
+```
+$ cd ~/EbbRT/apps/hello-world
+$ mkdir native 
+$ cd native
+$ cmake -DCMAKE_TOOLCHAIN_FILE=~/EbbRT/src/misc/ebbrt.cmake -DCMAKE_PREFIX_PATH=~/native_install/
+$ make
+```
+
+#### hosted application build
+```
+$ cd ~/EbbRT/apps/hello-world
+$ mkdir hosted 
+$ cd hosted
+$ cmake -DCMAKE_PREFIX_PATH=~/native_hosted/
+$ make
+```
+
+#### build both
+```
+$ cd ~/EbbRT/apps/hello-world
+$ export EBBRT_SYSROOT=~/native_install
+$ export DCMAKE_PREFIX_PATH=~/hosted 
+$ make -j
+```
 
 
 ***
