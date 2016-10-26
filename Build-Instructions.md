@@ -66,7 +66,7 @@ $ make
 ```
 $ cd ~/EbbRT/apps/hello-world
 $ export EBBRT_SYSROOT=~/native_install
-$ export DCMAKE_PREFIX_PATH=~/hosted 
+$ export CMAKE_PREFIX_PATH=~/hosted 
 $ make -j
 ```
 
