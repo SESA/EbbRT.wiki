@@ -37,7 +37,7 @@ Note, the toolchain will likely take a handful of minutes (see build stats). Mak
 ## Building EbbRT hosted library 
 The `CMakeLists.txt` file is located in `~/EbbRT/src`. To specify the install directory use the CMAKE_INSTALL_PATH variable. 
 ```
-$ cmake -DCMAKE_INSTALL_PATH=~/hosted ~/EbbRT/src
+$ cmake -DCMAKE_INSTALL_PREFIX=~/hosted ~/EbbRT/src
 $ make build
 $ make install
 ```
