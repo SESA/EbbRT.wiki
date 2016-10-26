@@ -28,9 +28,9 @@ This command will build the toolchain and install it to `~/EbbRT/toolchain/sysro
 ```
 $ make -f ~/EbbRT/toolchain/Makefile
 ```
-Alternatively, you can change the install directories:
+Alternatively, you can change the install directories and enable debug build:
 ```
-$ make -f ~/EbbRT/toolchain/Makefile SYSROOT=~/native_install/
+$ make -f ~/EbbRT/toolchain/Makefile SYSROOT=~/native_install/ DEBUG=1
 ```
 Note, the toolchain will likely take a handful of minutes (see build stats). Make sure you build in parallel (with the `make` commands use '-j' flag to use all cores).
 
