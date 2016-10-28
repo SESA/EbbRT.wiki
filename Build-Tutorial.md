@@ -81,9 +81,7 @@ To deploy the `hello-world` back-end you must have access to `kvm` and the `CAP_
 ```
 ./hello-world 
 ```
-Running the `hello-world` front-end will make the necessary calls to `docker` to configure and boot the EbbRT back-end. The back-end is booted within a `kvm-qemu` VM that runs within a `docker container`. The necessary `Dockerfile` will be downloaded by docker when the container is created. 
-
-You can pre-fetch the EbbRT `Dockerfile`
+Running the `hello-world` front-end will make the necessary calls to `docker` to configure and boot the EbbRT back-end. The back-end is booted within a `kvm-qemu` VM that runs within a container. The necessary `Dockerfile` will be downloaded by docker when the container is created, or you can pre-fetch it ahead of time.
 ```
 $ docker pull ebbrt/kvm-qemu:latest
 $ docker pull ebbrt/kvm-qemu:debug
