@@ -24,7 +24,7 @@ $ apt-get build-essential m4 texinfo cmake libboost-coroutine-dev libboost-dev l
 ```
 Instruction for installing docker on Ubuntu 16.04 are available here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
 
-# Part 1. Build and install the EbbRT toolchain
+# Step 1. Build and install the EbbRT toolchain
 This step will build the complete toolchain and __native__ EbbRT library. Once build, the binaries and headers are installed to a user-defined `sysroot` directory. 
 
 Caution, if not run in parallel it's likely to take a very long time to build our customized GNU toolchain and all libraries dependencies. Furthermore, the build and install files will consume a few gigs of disk space. For specifics, see the build stats page on the github repo wiki.
@@ -46,20 +46,20 @@ $ make -f $EBBRT_SRCDIR/toolchain/Makefile DEBUG=1
 ```
 
 
-# Part 2. Build and install EbbRT hosted library 
+# Step 2. Build and install EbbRT hosted library 
 We build the Linux library using the `CMakeLists.txt` file is located in `$EBBRT_SRCDIR/src`. Use the `CMAKE_INSTALL_PATH` with `cmake` specify a install path.
 ```
 $ cmake -DCMAKE_INSTALL_PREFIX=$HOSTED_INSTALL_DIR $EBBRT_SRCDIR/src
 $ make install
 ```
 
-## Part 3. Build hello-world application
+## Step 3. Build hello-world application
 The default `make` command will build both the application's front-end and back-end. To do so, we need to specify the location of the install directories of the sysroot and hosted libraries. 
 ```
 $ cd $EBBRT_SRCDIR/apps/hello-world
 $ EBBRT_SYSROOT=$NATIVE_INSTALL_PATH CMAKE_PREFIX_PATH=$HOSTED_INSTALL_PATH make
 ```
-*That's it. Everything is build. You can now jump to Step 5*, or read on to see how to build the individual front-end and back-end binaries.
+*That's it. Everything is build. You can now jump to Step 4*, or read on to see how to build the individual front-end and back-end binaries.
 
 ### Build hello-world.elf
 ```
@@ -75,7 +75,7 @@ $ make
 A couple gotchas: 
 * Front-end `hello-world` assume the back-end is located at `${PWD}/bm/hello-world.elf`. You can change this in the source.
 
-# Deploy `hello-world` with Docker.
+# Step 4. Deploy `hello-world`
 To deploy the `hello-world` back-end you must have access to `kvm` and the `CAP_NET_ADMIN` capability. This can be done quickly by adding you user to the `kvm` and `docker` groups. Don't forget you must logout + login in to enables the new environment changes. 
 
 ```
