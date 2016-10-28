@@ -96,12 +96,15 @@ $ docker pull ebbrt/kvm-qemu:debug
 ```
 
 ## **END OF TUTORIAL **
+## **END OF TUTORIAL **
+## **END OF TUTORIAL **
 
 ***
 
 ***
 
 ***
+## **ORIGNAL NOTES **
 
 
 I will document my attempts to build and use EbbRT as of Oct 20, 2016.
