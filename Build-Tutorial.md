@@ -59,21 +59,29 @@ The default `make` command will build both the application's front-end and back-
 $ cd $EBBRT_SRCDIR/apps/hello-world
 $ EBBRT_SYSROOT=$NATIVE_INSTALL_PATH CMAKE_PREFIX_PATH=$HOSTED_INSTALL_PATH make
 ```
-*That's it. Everything is build. You can now jump to Step 4*, or read on to see how to build the individual front-end and back-end binaries.
+That's it. Everything is build. You can now jump to **Step 4**, or read on to see how to build the individual front-end and back-end binaries.
 
-### Build hello-world.elf
+
+A couple gotchas: 
+* Front-end `hello-world` assume the back-end is located at `${PWD}/bm/hello-world.elf`. You can change this in the source.
+* During build you will see several of the following messages.  THIS IS NORMAL
+```
+System is unknown to cmake, create:
+Platform/EbbRT to use this system, please send your config file to cmake@www.cmake.org so it can be added to cmake
+```
+
+### How to build hello-world.elf
 ```
 $ cmake -DCMAKE_TOOLCHAIN_FILE=$EBBRT_SRCDIR/src/misc/ebbrt.cmake -DCMAKE_PREFIX_PATH=$NATIVE_INSTALL_PATH $EBBRT_SRCDIR/apps/hello-world
 $ make
 ```
 
-### Build only hello-world (Linux) application
+### How to build hello-world (Linux) application
 ```
 $ cmake -DCMAKE_PREFIX_PATH=$HOSTED_INSTALL_PATH
 $ make
 ```
-A couple gotchas: 
-* Front-end `hello-world` assume the back-end is located at `${PWD}/bm/hello-world.elf`. You can change this in the source.
+
 
 # Step 4. Deploy `hello-world`
 To deploy the `hello-world` back-end you must have access to `kvm` and the `CAP_NET_ADMIN` capability. This can be done quickly by adding you user to the `kvm` and `docker` groups. Don't forget you must logout + login in to enables the new environment changes. 
