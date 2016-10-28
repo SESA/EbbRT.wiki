@@ -1,8 +1,6 @@
-####ROUGH DRAFT:
-
 This tutorial will guide you through the steps of building and deploying the `hello-world` EbbRT application. The application exists in two parts: 1) a standard Linux application that links in the __hosted__ (Linux-compatible) EbbRT library, and 2) a bootable __native__ `elf` image that built using our toolchain and can be run within a `kvm-qemu` virtual machine environment. 
 
-This tutorial consists of three parts:
+This tutorial consists of four parts:
 1. Build the EbbRT toolchain and __native__ EbbRT libraries. 
 2. Build the __hosted__ EbbRT library for Linux.
 3. Build the front and back-end of the `hello-world` application. 
