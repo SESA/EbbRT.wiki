@@ -1,11 +1,15 @@
 ####ROUGH DRAFT:
 
-This tutorial will guide you through the steps necessary to build and run the `hello-world` EbbRT application. The EbbRT runtime supports two platforms: a standard Linux process, and booted natively within a `kvm-qemu` virtual machine. An EbbRT application for Linux can link with our __hosted__ (Linux-compatible) library. A bootable __native__ system image is built through our toolchain and links with the __native__ EbbRT library. 
+This tutorial will guide you through the steps of building and deploying the `hello-world` EbbRT application. The application exists in two parts: 1) a standard Linux application that links in the __hosted__ (Linux-compatible) EbbRT library, and 2) a bootable __native__ `elf` image that built using our toolchain and can be run within a `kvm-qemu` virtual machine environment. 
 
-We use `cmake` primarily to build the EbbRT libraries and applications
+The build consists of three parts:
+1. Build the EbbRT toolchain and __native__ EbbRT libraries. 
+2. Build the __hosted__ EbbRT library for Linux.
+3. Build the front and back-end of the `hello-world` application. 
 
+We primarily use **make** and **cmake** to build the EbbRT libraries and applications
 
-Overall Requirements:
+### System Requirements
 * >= capnproto 0.4.0 
 * >= cmake 2.8.12
 * >= docker 1.12.0
@@ -15,24 +19,30 @@ Overall Requirements:
 * >= m4 1.4.17
 * >= texinfo 5.2.0
 
-You can install the requirements, except docker, on Ubunutu 16.04 using the following command:
+Install all the required packages (except docker, see below) on Ubunutu 16.04 with the following command:
 ```
-$ apt-get build-essential m4 texinfo cmake \
-libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
+$ apt-get build-essential m4 texinfo cmake libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
 ```
-Instruction for installing the latest version of docker on Ubuntu 16.04 are available here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
+Instruction for installing docker on Ubuntu 16.04 are available here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
 
-## Building EbbRT toolchain & sysroot
+## Part 1. Build EbbRT toolchain
+This step will build the complete toolchain and __native__ EbbRT library. Once build, the binaries and headers are installed to a user-defined `sysroot` directory. 
 
-This command will build the toolchain and install it to `~/EbbRT/toolchain/sysroot`: 
+Caution, if not run in parallel it's likely to take a very long time to build our customized GNU toolchain and all libraries dependencies. Furthermore, the build and install files will consume a few gigs of disk space. For specifics, see the build stats page on the github repo wiki.
+
+Tip: With `make` command include the '-j' flag to specify a parallel build. 
+
+The default `make` of the toolchain will build (with optimizations) and install the toolchain within the working directory.
 ```
-$ make -f ~/EbbRT/toolchain/Makefile
+$ make -f $EBBRT_SRCDIR/toolchain/Makefile
 ```
-Alternatively, you can change the install directories and enable debug build:
+
+You can also specify the sysroot install directory, or enable debug build, as follows:
 ```
-$ make -f ~/EbbRT/toolchain/Makefile SYSROOT=~/native_install/ DEBUG=1
+$ make -f $EBBRT_SRCDIR/toolchain/Makefile DEBUG=1 
+$ make -f $EBBRT_SRCDIR/toolchain/Makefile SYSROOT=$NATIVE_INSTALL_DIR 
 ```
-Note, the toolchain will likely take a handful of minutes (see build stats). Make sure you build in parallel (with the `make` commands use '-j' flag to use all cores).
+
 
 ## Building EbbRT hosted library 
 The `CMakeLists.txt` file is located in `~/EbbRT/src`. To specify the install directory use the CMAKE_INSTALL_PATH variable. 
