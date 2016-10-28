@@ -2,12 +2,13 @@
 
 This tutorial will guide you through the steps of building and deploying the `hello-world` EbbRT application. The application exists in two parts: 1) a standard Linux application that links in the __hosted__ (Linux-compatible) EbbRT library, and 2) a bootable __native__ `elf` image that built using our toolchain and can be run within a `kvm-qemu` virtual machine environment. 
 
-The build consists of three parts:
+This tutorial consists of three parts:
 1. Build the EbbRT toolchain and __native__ EbbRT libraries. 
 2. Build the __hosted__ EbbRT library for Linux.
 3. Build the front and back-end of the `hello-world` application. 
+4. Deploy EbbRT hello-world with `docker`
 
-We primarily use **make** and **cmake** to build the EbbRT libraries and applications
+We primarily use **make** and **cmake** to build the EbbRT libraries and applications.
 
 ### System Requirements
 * >= capnproto 0.4.0 
@@ -25,7 +26,7 @@ $ apt-get build-essential m4 texinfo cmake libboost-coroutine-dev libboost-dev l
 ```
 Instruction for installing docker on Ubuntu 16.04 are available here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
 
-## Part 1. Build EbbRT toolchain
+# Part 1. Build and install the EbbRT toolchain
 This step will build the complete toolchain and __native__ EbbRT library. Once build, the binaries and headers are installed to a user-defined `sysroot` directory. 
 
 Caution, if not run in parallel it's likely to take a very long time to build our customized GNU toolchain and all libraries dependencies. Furthermore, the build and install files will consume a few gigs of disk space. For specifics, see the build stats page on the github repo wiki.
@@ -37,49 +38,64 @@ The default `make` of the toolchain will build (with optimizations) and install 
 $ make -f $EBBRT_SRCDIR/toolchain/Makefile
 ```
 
-You can also specify the sysroot install directory, or enable debug build, as follows:
+You can also specify the sysroot install directory,
 ```
-$ make -f $EBBRT_SRCDIR/toolchain/Makefile DEBUG=1 
 $ make -f $EBBRT_SRCDIR/toolchain/Makefile SYSROOT=$NATIVE_INSTALL_DIR 
 ```
-
-
-## Building EbbRT hosted library 
-The `CMakeLists.txt` file is located in `~/EbbRT/src`. To specify the install directory use the CMAKE_INSTALL_PATH variable. 
+or enable a debug build.
 ```
-$ cmake -DCMAKE_INSTALL_PREFIX=~/hosted ~/EbbRT/src
+$ make -f $EBBRT_SRCDIR/toolchain/Makefile DEBUG=1
+```
+
+
+# Part 2. Build and install EbbRT hosted library 
+We build the Linux library using the `CMakeLists.txt` file is located in `$EBBRT_SRCDIR/src`. Use the `CMAKE_INSTALL_PATH` with `cmake` specify a install path.
+```
+$ cmake -DCMAKE_INSTALL_PREFIX=$HOSTED_INSTALL_DIR $EBBRT_SRCDIR/src
 $ make install
 ```
 
-## Building EbbRT application
-Two builds are required for the application, one for the Linux front-end, and a cross-compilation for the EbbRT native runtime. 
-
-#### native build cross-compile
+## Part 3. Build hello-world application
+The default `make` command will build both the application's front-end and back-end. To do so, we need to specify the location of the install directories of the sysroot and hosted libraries. 
 ```
-$ cd ~/EbbRT/apps/hello-world
-$ mkdir native 
-$ cd native
-$ cmake -DCMAKE_TOOLCHAIN_FILE=~/EbbRT/src/misc/ebbrt.cmake -DCMAKE_PREFIX_PATH=~/native_install/
+$ cd $EBBRT_SRCDIR/apps/hello-world
+$ EBBRT_SYSROOT=$NATIVE_INSTALL_PATH CMAKE_PREFIX_PATH=$HOSTED_INSTALL_PATH make
+```
+*That's it. Everything is build. You can now jump to Step 5*, or read on to see how to build the individual front-end and back-end binaries.
+
+### Build hello-world.elf
+```
+$ cmake -DCMAKE_TOOLCHAIN_FILE=$EBBRT_SRCDIR/src/misc/ebbrt.cmake -DCMAKE_PREFIX_PATH=$NATIVE_INSTALL_PATH $EBBRT_SRCDIR/apps/hello-world
 $ make
 ```
 
-#### hosted application build
+### Build only hello-world (Linux) application
 ```
-$ cd ~/EbbRT/apps/hello-world
-$ mkdir hosted 
-$ cd hosted
-$ cmake -DCMAKE_PREFIX_PATH=~/native_hosted/
+$ cmake -DCMAKE_PREFIX_PATH=$HOSTED_INSTALL_PATH
 $ make
 ```
+A couple gotchas: 
+* Front-end `hello-world` assume the back-end is located at `${PWD}/bm/hello-world.elf`. You can change this in the source.
 
-#### build both
+# Deploy `hello-world` with Docker.
+To deploy the `hello-world` back-end you must have access to `kvm` and the `CAP_NET_ADMIN` capability. This can be done quickly by adding you user to the `kvm` and `docker` groups. Don't forget you must logout + login in to enables the new environment changes. 
+
 ```
-$ cd ~/EbbRT/apps/hello-world
-$ export EBBRT_SYSROOT=~/native_install
-$ export CMAKE_PREFIX_PATH=~/hosted 
-$ make -j
+./hello-world 
+```
+Running the `hello-world` front-end will make the necessary calls to `docker` to configure and boot the EbbRT back-end. The back-end is booted within a `kvm-qemu` VM that runs within a `docker container`. The necessary `Dockerfile` will be downloaded by docker when the container is created. 
+
+You can pre-fetch the EbbRT `Dockerfile`
+```
+$ docker pull ebbrt/kvm-qemu:latest
+$ docker pull ebbrt/kvm-qemu:debug
 ```
 
+## **END OF TUTORIAL **
+
+***
+
+***
 
 ***
 
@@ -183,3 +199,4 @@ exec: docker network rm 4679217d184aa537981032f7dc20a84abb3092c7af391764df8c3dee
 
 You might see additional stuff going on as dock downloads various default container images the first time.
 Eventually however you should see it launch the helloworld app.  You will need to ctrl-c to end the application.
+***
