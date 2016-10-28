@@ -94,7 +94,11 @@ Running the `hello-world` front-end will make the necessary calls to `docker` to
 $ docker pull ebbrt/kvm-qemu:latest
 $ docker pull ebbrt/kvm-qemu:debug
 ```
+***
 
+***
+
+***
 ## **END OF TUTORIAL **
 ## **END OF TUTORIAL **
 ## **END OF TUTORIAL **
