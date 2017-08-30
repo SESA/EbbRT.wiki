@@ -24,6 +24,13 @@ $ apt-get install build-essential autoconf m4 texinfo cmake libboost-coroutine-d
 ```
 Instruction for installing docker on Ubuntu 16.04 are available here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
 
+# Step 0. Pull down EbbRT
+
+```
+$ git clone --recursive git@github.com:SESA/EbbRT.git
+```
+You should be able to do this in parallel with e.g. -j2 on git 2.8 & up.
+
 # Step 1. Build and install the EbbRT toolchain
 This step will build the complete toolchain and __native__ EbbRT library. Once build, the binaries and headers are installed to a user-defined `sysroot` directory. 
 
@@ -36,7 +43,7 @@ The default `make` of the toolchain will build (with optimizations) and install 
 $ make -f $EBBRT_SRCDIR/toolchain/Makefile
 ```
 
-You can also specify the sysroot install directory,
+You can also specify the sysroot install directory. Make sure to use a FULL path,
 ```
 $ make -f $EBBRT_SRCDIR/toolchain/Makefile SYSROOT=$NATIVE_INSTALL_DIR 
 ```
