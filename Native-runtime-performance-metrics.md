@@ -17,6 +17,8 @@ CPU=1, RAM=128MB
        2.169958796 seconds time elapsed
 ```
 
+> IncludeOS analogous boot:   52,783,916 cycles, 26,215,788 instructions, 1.515598174 seconds time elapsed
+
 ### Fat Boot
 CPU=8, RAM=16G  
 ```
@@ -27,3 +29,5 @@ CPU=8, RAM=16G
 
        4.770555398 seconds time elapsed
 ```
+
+
