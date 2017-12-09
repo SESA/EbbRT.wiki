@@ -3,7 +3,7 @@ Using qemu-lite: <https://github.com/clearcontainers/qemu/tree/qemu-lite-v2.9.0>
 
 ## File sizes
 `libEbbRT.a 14M`  
-`nop.elf    1.4M` (stripped)
+`nop.elf    1.4M (stripped)`
 
 
 ### Minimal Boot
