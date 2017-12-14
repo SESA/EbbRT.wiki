@@ -1,7 +1,8 @@
+# EbbRT Virtual
 master branch commit #c2184e4 release build (e.g., `-O4 -flto`)  
 Using qemu-lite: <https://github.com/clearcontainers/qemu/tree/qemu-lite-v2.9.0>
 
-## File sizes
+### File sizes
 `libEbbRT.a 14M`  
 `nop.elf    1.4M (stripped)`
 
@@ -19,7 +20,7 @@ CPU=1, RAM=128MB
 
 > IncludeOS analogous boot:   52,783,916 cycles, 26,215,788 instructions, 1.515598174 seconds time elapsed
 
-### Fat Boot
+### "Fat" Boot
 CPU=8, RAM=16G  
 ```
  Performance counter stats for '~/local/qemu-lite/build/x86_64-softmmu/qemu-system-x86_64 -m 16G -smp cpus=8 -cpu host -serial stdio -display none -enable-kvm -kernel nop.release.elf32 -append nodns;':
