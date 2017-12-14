@@ -1,6 +1,6 @@
-# EbbRT Virtual
+# EbbRT in VM
 master branch commit #c2184e4 release build (e.g., `-O4 -flto`)  
-Using qemu-lite: <https://github.com/clearcontainers/qemu/tree/qemu-lite-v2.9.0>
+kvm & qemu-lite: <https://github.com/clearcontainers/qemu/tree/qemu-lite-v2.9.0>
 
 ### File sizes
 `libEbbRT.a 14M`  
