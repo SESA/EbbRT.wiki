@@ -1,6 +1,6 @@
 This document proposes organizing the distributed system components of EbbRT
 behind a shared `ebbrt:sys` namespace. The interfaces, objects, and Ebbs
-included in the `ebbrt:sys` namespace would be those responsible for facilitation _**cross-node**_ and _**system-wide**_ actions.
+included in the `ebbrt:sys` namespace would be those responsible for _**cross-node**_ and _**system-wide**_ actions.
 
 In particular, the following existing Ebbs would be moved/reorganized
 under the `ebbrt::sys` namespace:
@@ -14,8 +14,8 @@ under the `ebbrt::sys` namespace:
 ## New Interface 
 
 Instead of exposing one or many static Ebb references (e.g.,
-`ebbrt::node_allocator`), system-wide actions will be made via a standard set
-of static interfaces. The underling `EbbRef` will be used internally by the methods, as well as exposed to clients who need them. 
+`ebbrt::node_allocator`), system-wide actions will be made via a set
+of standard (static) interfaces. Existing `EbbRef`s will be used internally by these methods, as well as can be exposed to programmers who need them. 
 
 ### Static Methods 
 
@@ -35,7 +35,7 @@ ebbrt::sys::IdMap::Get(EbbId);
 
 #### sys::info{}
 
-Globally accessible system information (most read-only):
+Globally accessible system information (read-only):
 
 + total_native_nodes
 + total_hosted_nodes
