@@ -11,14 +11,14 @@ under the `ebbrt::sys` namespace:
 + Messenger
 + GlobalIdMap
 
-## New Interface 
+# New Interface 
 
 Instead of exposing one or many static Ebb references (e.g.,
 `ebbrt::node_allocator->Alloc()`), a standard set of system-wide actions will be made available via static interfaces included in a single header (`#include <ebbrt/Sys.h>`). 
 
 These static methods will not replace the functionality of existing Ebbs (listed above), but instead will use these ebbs internally to implemented the methods. These static ebbs can be still accessed directly by programmers by including the appropriate headers (e.g., `#include <ebbrt/sys/NodeAllocator.h`) 
 
-### Static Methods 
+## Static Methods 
 
 ```C++
 ebbrt::sys::GetNodeCount();
@@ -32,9 +32,9 @@ ebbrt::sys::IdMap::Set(EbbId, val);
 ebbrt::sys::IdMap::Get(EbbId);
 ```
 
-### Info Structures
+## Info Structures
 
-#### sys::info{}
+### sys::info{}
 
 Globally accessible system information (read-only):
 
@@ -44,7 +44,7 @@ Globally accessible system information (read-only):
 + total_ram
 
 
-#### sys::ninfo{}
+### sys::ninfo{}
 
 Node-specific information
 
@@ -56,10 +56,10 @@ Node-specific information
 + local_ram
 
 
-## System I/O 
+# System I/O 
 Standard I/O streams that are shared across all nodes. 
 
-#### `sys::cout` &  `sys::cerr`
+### `sys::cout` &  `sys::cerr`
 By default, system-wide out and error streams are forwarded (via Messenger) to the
 **stdin** and **stderr** of the hosted front-end process (otherwise, to the
 local node's stdout/stderr). The could be configurable at a system level.
@@ -80,15 +80,15 @@ void Foo( int bar ){
 An `endl` would trigger the stream to flush and send the message 
 
 
-#### `sys::cin`
-Not yet sure how/if `cin` should work...
+### `sys::cin`
+Not yet sure how/if `sys::cin` should work...
 
 
-## System Log
+# System Log
 An possible extension to the standard system IO is a simple log interface, which will dump
 messages to system's stdout but with node-specific information tag.
 
-#### `ebbrt::sys::log` 
+### `ebbrt::sys::log` 
 
 ```C++
 // this code executes on native node bringup
