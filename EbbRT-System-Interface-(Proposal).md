@@ -14,8 +14,9 @@ under the `ebbrt::sys` namespace:
 ## New Interface 
 
 Instead of exposing one or many static Ebb references (e.g.,
-`ebbrt::node_allocator`), system-wide actions will be made via a set
-of standard (static) interfaces. Existing `EbbRef`s will be used internally by these methods, as well as can be exposed to programmers who need them. 
+`ebbrt::node_allocator->Alloc()`), a standard set of system-wide actions will be made available via static interfaces included in a single header (`#include <ebbrt/Sys.h>`). 
+
+These static methods will not replace the functionality of existing Ebbs (listed above), but instead will use these ebbs internally to implemented the methods. These static ebbs can be still accessed directly by programmers by including the appropriate headers (e.g., `#include <ebbrt/sys/NodeAllocator.h`) 
 
 ### Static Methods 
 
