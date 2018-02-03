@@ -55,12 +55,12 @@ Node-specific information
 + local_ram
 
 
-## System IO 
+## System I/O 
 Standard I/O streams that are shared across all nodes. 
 
-#### `ebbrt::sys::cout` &  `ebbrt::sys::cerr`
+#### `sys::cout` &  `sys::cerr`
 By default, system-wide out and error streams are forwarded (via Messenger) to the
-**stdin** and **stderr* of the hosted front-end process (otherwise, to the
+**stdin** and **stderr** of the hosted front-end process (otherwise, to the
 local node's stdout/stderr). The could be configurable at a system level.
 
 
@@ -79,8 +79,8 @@ void Foo( int bar ){
 An `endl` would trigger the stream to flush and send the message 
 
 
-#### `ebbrt::sys::cin`
-Not yet sure how `cin` would work...
+#### `sys::cin`
+Not yet sure how/if `cin` should work...
 
 
 ## System Log
