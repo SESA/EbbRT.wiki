@@ -3,7 +3,8 @@ behind a shared `ebbrt:sys` namespace. The interfaces, objects, and Ebbs
 included in the `ebbrt:sys` namespace would be those responsible for facilitation _**cross-node**_ and _**system-wide**_ actions.
 
 In particular, the following existing Ebbs would be moved/reorganized
-under the `ebbrt::sys` namespace: 
+under the `ebbrt::sys` namespace:
+ 
 + NodeAllocator 
 + PoolAllocator
 + Runtime
@@ -18,15 +19,17 @@ of static interfaces. The underling `EbbRef` will be used internally by the meth
 
 ### Static Methods 
 
-ebbrt::sys::GetNodeCount()
-ebbrt::sys::GetNodeInfo(nid)
-ebbrt::sys::GetSysInfo()
-ebbrt::sys::AllocateNode(ninfo)
-ebbrt::sys::AllocateNodeSet(ninfo, count)
-ebbrt::sys::ReleaseNode(nid)
-ebbrt::sys::ReleaseNodeSet(vector<nid>)
-ebbrt::sys::IdMap::Set(EbbId, val)
-ebbrt::sys::IdMap::Get(EbbId)
+```C++
+ebbrt::sys::GetNodeCount();
+ebbrt::sys::GetNodeInfo(nid);
+ebbrt::sys::GetSysInfo();
+ebbrt::sys::AllocateNode(ninfo);
+ebbrt::sys::AllocateNodeSet(ninfo, count);
+ebbrt::sys::ReleaseNode(nid);
+ebbrt::sys::ReleaseNodeSet(vector<nid>);
+ebbrt::sys::IdMap::Set(EbbId, val);
+ebbrt::sys::IdMap::Get(EbbId);
+```
 
 ### Info Structures
 
@@ -40,7 +43,7 @@ Globally accessible system information (most read-only):
 + total_ram
 
 
-#### sys::nodeinfo{}
+#### sys::ninfo{}
 
 Node-specific information
 
