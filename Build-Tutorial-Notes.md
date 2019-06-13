@@ -22,7 +22,7 @@ Install all the required packages (except docker, see below) on Ubunutu 16.04 wi
 ```
 $ apt-get install build-essential autoconf m4 texinfo cmake libboost-coroutine-dev libboost-dev libboost-filesystem-dev libtbb-dev capnproto libcapnp-dev
 ```
-Instruction for installing docker on Ubuntu 16.04 are available here: https://docs.docker.com/engine/installation/linux/ubuntulinux/
+Instruction for installing docker on Ubuntu 16.04 are available here: https://docs.docker.com/install/linux/docker-ce/ubuntu/
 
 # Step 0. Pull down EbbRT
 
