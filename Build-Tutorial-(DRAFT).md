@@ -17,7 +17,7 @@
 ### 3. build EbbRT backend/native library using previously build toolchain
 `cd ../EbbRT`
 <br>
-`EBBRT_SYSROOT=$HOME/native_build/ebbrt make -j native_install`
+`EBBRT_SYSROOT=$HOME/native_build/ebbrt make -j native-install`
 
 `// check $EBBRT_SYSROOT/usr/lib/ for libEbbRT.a`
 
